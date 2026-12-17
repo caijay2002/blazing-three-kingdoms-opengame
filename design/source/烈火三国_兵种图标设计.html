@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>烈火三国 · 兵种图标设计</title>
+<style>
+  :root {
+    --ink: #221c14;
+    --ink-soft: #5c5044;
+    --ink-faint: #8a7f70;
+    --line: #e2d9c8;
+    --paper: #faf7f0;
+    --card: #fffdf8;
+    --board: #efe6d2;
+    --accent: #b5342c;
+    --gold: #c9a558;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 56px 40px 80px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: system-ui, "Microsoft YaHei", "PingFang SC", sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: .18em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin: 0 0 10px;
+    font-weight: 500;
+  }
+  h1 {
+    font-family: "Songti SC", "SimSun", Georgia, serif;
+    font-size: 38px;
+    font-weight: 600;
+    margin: 0 0 14px;
+    letter-spacing: .02em;
+  }
+  .lede {
+    margin: 0 0 8px;
+    max-width: 740px;
+    color: var(--ink-soft);
+    font-size: 16px;
+  }
+  .lede strong { color: var(--ink); font-weight: 500; }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin: 22px 0 44px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--ink-faint);
+  }
+  .meta b { color: var(--ink-soft); font-weight: 500; }
+
+  h2 {
+    font-family: "Songti SC", "SimSun", Georgia, serif;
+    font-size: 21px;
+    font-weight: 600;
+    margin: 52px 0 18px;
+    padding-left: 12px;
+    border-left: 3px solid var(--gold);
+  }
+  h2:first-of-type { margin-top: 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  thead th {
+    text-align: left;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: .06em;
+    color: var(--ink-faint);
+    background: #f4eee1;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  tbody th {
+    text-align: left;
+    font-weight: 500;
+    color: var(--ink);
+    width: 88px;
+    padding: 11px 14px;
+    border-bottom: 1px solid #f0e9db;
+  }
+  tbody td {
+    color: var(--ink-soft);
+    padding: 11px 14px;
+    border-bottom: 1px solid #f0e9db;
+  }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: none; }
+  tbody td:last-child { color: #8a3a2c; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px 22px 22px;
+  }
+  .card-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .card-head h3 {
+    font-family: "Songti SC", "SimSun", Georgia, serif;
+    font-size: 21px;
+    font-weight: 600;
+    margin: 0;
+  }
+  code {
+    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+    font-size: 12px;
+    color: var(--ink-faint);
+    background: #f2ece0;
+    padding: 2px 7px;
+    border-radius: 5px;
+  }
+  .icons {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .icons figure { margin: 0; flex: 1; text-align: center; }
+  .tile {
+    background: var(--board);
+    border: 1px solid #e0d3b6;
+    border-radius: 10px;
+    padding: 8px 0 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tile-enemy { background: #e8dcc0; }
+  .tile svg { width: 118px; height: 118px; display: block; }
+  .icons figcaption {
+    margin-top: 7px;
+    font-size: 12px;
+    color: var(--ink-faint);
+  }
+  dl {
+    display: grid;
+    grid-template-columns: 68px 1fr;
+    gap: 4px 10px;
+    margin: 0 0 14px;
+    font-size: 13.5px;
+  }
+  dt { color: var(--ink-faint); }
+  dd { margin: 0; color: var(--ink-soft); }
+  .intent {
+    margin: 0;
+    padding-top: 13px;
+    border-top: 1px dashed var(--line);
+    font-size: 13.5px;
+    color: var(--ink-soft);
+  }
+
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+    gap: 10px;
+  }
+  .swatch {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    font-size: 13px;
+  }
+  .chip {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    border: 1px solid rgba(0,0,0,.12);
+    flex: none;
+  }
+  .sw-name { color: var(--ink-soft); flex: 1; }
+
+  .note {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    padding: 16px 20px;
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+  .note ul { margin: 8px 0 0; padding-left: 20px; }
+  .note li { margin-bottom: 6px; }
+  .note li:last-child { margin-bottom: 0; }
+
+  @media (max-width: 760px) {
+    body { padding: 32px 20px 56px; }
+    h1 { font-size: 28px; }
+    .grid { grid-template-columns: 1fr; }
+    table { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">烈火三国 · 美术设定</p>
+  <h1>兵种图标设计</h1>
+  <p class="lede">造型参考 GBA《火焰之纹章：烈火之剑》的战斗动画比例语言。四个兵种共用同一副骨架 —— 头身比、收腰躯干、双腿位置完全一致 —— <strong>差异只落在武器、头饰、体型宽度和披风形状上</strong>，所以把它们排成一队时，看上去像同一支军队，而不是四个拼凑的角色。</p>
+  <div class="meta">
+    <span><b>逻辑尺寸</b> 48 × 48</span>
+    <span><b>光栅尺寸</b> 160 × 160</span>
+    <span><b>实现</b> 程序化 SVG，零图片资源</span>
+    <span><b>变体</b> 4 兵种 × 2 阵营 = 8 张</span>
+    <span><b>版本</b> v5</span>
+  </div>
+
+  <h2>参考与差异</h2>
+  <table>
+    <thead>
+      <tr><th></th><th>烈火之剑</th><th>改造前</th><th>本次做法</th></tr>
+    </thead>
+    <tbody>
+        <tr><th>视角</th><td>3/4 半侧身，身体有朝向</td><td>正面对称「证件照」</td><td>改为左腿在前、肩线略斜</td></tr>
+        <tr><th>比例</th><td>约 3–3.5 头身，修长壮实</td><td>2.5 头身，头大偏萌</td><td>头半径 8 → 6，腿拉长到 16px</td></tr>
+        <tr><th>轮廓</th><td>披风/斗篷大面积飘动</td><td>无，剪影平淡</td><td>加朱红披风，靠对比色撑形</td></tr>
+        <tr><th>武器</th><td>夸张放大，占画面 1/3</td><td>偏细，像根棍</td><td>剑加尖、斧刃超过头宽、枪贯穿整格</td></tr>
+        <tr><th>描边</th><td>深棕黑粗描边</td><td>偏细</td><td>先画宽黑线再叠细色芯</td></tr>
+    </tbody>
+  </table>
+
+  <h2>四种兵种</h2>
+  <div class="grid">
+      <article class="card">
+        <header class="card-head">
+          <h3>剑客</h3>
+          <code>swordsman</code>
+        </header>
+        <div class="icons">
+          <figure>
+            <div class="tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="160" height="160"><ellipse cx="20" cy="45" rx="10.5" ry="2.1" fill="#1a1410" opacity="0.22"/><path d="M24.6 18.2 L34.2 26 L32.8 38 L23 39.2 L21.9 27.6 Z" fill="#a8342a" stroke="#241c14" stroke-width="1.8" stroke-linejoin="round"/><path d="M27 20.8 L32 26.8 L31.2 35.4" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.22"/><line x1="17.2" y1="28.6" x2="15" y2="44.6" stroke="#241c14" stroke-width="6" stroke-linecap="round"/><line x1="17.2" y1="28.6" x2="15" y2="44.6" stroke="#1a3f63" stroke-width="3.6" stroke-linecap="round"/><line x1="22.8" y1="28.6" x2="24.8" y2="44.6" stroke="#241c14" stroke-width="6" stroke-linecap="round"/><line x1="22.8" y1="28.6" x2="24.8" y2="44.6" stroke="#1a3f63" stroke-width="3.6" stroke-linecap="round"/><line x1="13.2" y1="21.2" x2="13.6" y2="26.4" stroke="#241c14" stroke-width="5.4" stroke-linecap="round"/><line x1="13.2" y1="21.2" x2="13.6" y2="26.4" stroke="#2f6fae" stroke-width="3" stroke-linecap="round"/><path d="M13.4 19.4 L26.6 19.4 L25.4 28.8 L14.6 28.8 Z" fill="#2f6fae" stroke="#241c14" stroke-width="2.2" stroke-linejoin="round"/><path d="M14.700000000000001 20.3 L25.3 20.3" stroke="#59a0d8" stroke-width="1.5"/><rect x="14.4" y="25.2" width="11.200000000000001" height="3.1" rx="0.8" fill="#1a3f63" stroke="#241c14" stroke-width="1.2"/><ellipse cx="13.2" cy="20" rx="2.6" ry="2.2" fill="#59a0d8" stroke="#241c14" stroke-width="1.5"/><ellipse cx="26.8" cy="20" rx="2.6" ry="2.2" fill="#59a0d8" stroke="#241c14" stroke-width="1.5"/><polygon points="12.6,23.2 16.8,26.4 2.8,42.4" fill="#241c14" stroke="#241c14" stroke-width="1.6" stroke-linejoin="round"/><polygon points="13.3,24 15.8,25.7 4,41" fill="#f0f6fb" stroke="none"/><line x1="11.2" y1="23.2" x2="16.8" y2="27" stroke="#241c14" stroke-width="4" stroke-linecap="round"/><line x1="11.2" y1="23.2" x2="16.8" y2="27" stroke="#d8a83c" stroke-width="2" stroke-linecap="round"/><line x1="14.6" y1="24.6" x2="17.2" y2="21" stroke="#241c14" stroke-width="3.2" stroke-linecap="round"/><line x1="14.6" y1="24.6" x2="17.2" y2="21" stroke="#6b4220" stroke-width="1.4" stroke-linecap="round"/><line x1="26.2" y1="21" x2="25" y2="27" stroke="#241c14" stroke-width="5.4" stroke-linecap="round"/><line x1="26.2" y1="21" x2="25" y2="27" stroke="#2f6fae" stroke-width="3" stroke-linecap="round"/><rect x="17.9" y="16.6" width="4.2" height="3.2" fill="#c99b76"/><circle cx="20" cy="11.9" r="6" fill="#f2cda6" stroke="#241c14" stroke-width="2"/><path d="M13.7 11 A6.4 6.4 0 0 1 26.3 11 Q20 5.7 13.7 11 Z" fill="#241c14"/><circle cx="20" cy="4.6" r="2.2" fill="#241c14"/><line x1="14" y1="9.9" x2="26" y2="9.9" stroke="#b8342a" stroke-width="1.9" stroke-linecap="round"/><line x1="16.8" y1="13" x2="18.1" y2="13" stroke="#241c14" stroke-width="1.7" stroke-linecap="round"/><line x1="20.7" y1="13" x2="22" y2="13" stroke="#241c14" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+            <figcaption>我方 · 蜀汉</figcaption>
+          </figure>
+          <figure>
+            <div class="tile tile-enemy"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="160" height="160"><ellipse cx="20" cy="45" rx="10.5" ry="2.1" fill="#1a1410" opacity="0.22"/><path d="M24.6 18.2 L34.2 26 L32.8 38 L23 39.2 L21.9 27.6 Z" fill="#4e3a24" stroke="#241c14" stroke-width="1.8" stroke-linejoin="round"/><path d="M27 20.8 L32 26.8 L31.2 35.4" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.22"/><line x1="17.2" y1="28.6" x2="15" y2="44.6" stroke="#241c14" stroke-width="6" stroke-linecap="round"/><line x1="17.2" y1="28.6" x2="15" y2="44.6" stroke="#6f4a14" stroke-width="3.6" stroke-linecap="round"/><line x1="22.8" y1="28.6" x2="24.8" y2="44.6" stroke="#241c14" stroke-width="6" stroke-linecap="round"/><line x1="22.8" y1="28.6" x2="24.8" y2="44.6" stroke="#6f4a14" stroke-width="3.6" stroke-linecap="round"/><line x1="13.2" y1="21.2" x2="13.6" y2="26.4" stroke="#241c14" stroke-width="5.4" stroke-linecap="round"/><line x1="13.2" y1="21.2" x2="13.6" y2="26.4" stroke="#b8842a" stroke-width="3" stroke-linecap="round"/><path d="M13.4 19.4 L26.6 19.4 L25.4 28.8 L14.6 28.8 Z" fill="#b8842a" stroke="#241c14" stroke-width="2.2" stroke-linejoin="round"/><path d="M14.700000000000001 20.3 L25.3 20.3" stroke="#dcae52" stroke-width="1.5"/><rect x="14.4" y="25.2" width="11.200000000000001" height="3.1" rx="0.8" fill="#6f4a14" stroke="#241c14" stroke-width="1.2"/><ellipse cx="13.2" cy="20" rx="2.6" ry="2.2" fill="#dcae52" stroke="#241c14" stroke-width="1.5"/><ellipse cx="26.8" cy="20" rx="2.6" ry="2.2" fill="#dcae52" stroke="#241c14" stroke-width="1.5"/><polygon points="12.6,23.2 16.8,26.4 2.8,42.4" fill="#241c14" stroke="#241c14" stroke-width="1.6" stroke-linejoin="round"/><polygon points="13.3,24 15.8,25.7 4,41" fill="#f0f6fb" stroke="none"/><line x1="11.2" y1="23.2" x2="16.8" y2="27" stroke="#241c14" stroke-width="4" stroke-linecap="round"/><line x1="11.2" y1="23.2" x2="16.8" y2="27" stroke="#d8a83c" stroke-width="2" stroke-linecap="round"/><line x1="14.6" y1="24.6" x2="17.2" y2="21" stroke="#241c14" stroke-width="3.2" stroke-linecap="round"/><line x1="14.6" y1="24.6" x2="17.2" y2="21" stroke="#6b4220" stroke-width="1.4" stroke-linecap="round"/><line x1="26.2" y1="21" x2="25" y2="27" stroke="#241c14" stroke-width="5.4" stroke-linecap="round"/><line x1="26.2" y1="21" x2="25" y2="27" stroke="#b8842a" stroke-width="3" stroke-linecap="round"/><rect x="17.9" y="16.6" width="4.2" height="3.2" fill="#c99b76"/><circle cx="20" cy="11.9" r="6" fill="#f2cda6" stroke="#241c14" stroke-width="2"/><path d="M13.7 11 A6.4 6.4 0 0 1 26.3 11 Q20 5.7 13.7 11 Z" fill="#8f3125"/><circle cx="20" cy="4.6" r="2.2" fill="#8f3125"/><line x1="14" y1="9.9" x2="26" y2="9.9" stroke="#b8342a" stroke-width="1.9" stroke-linecap="round"/><line x1="16.8" y1="13" x2="18.1" y2="13" stroke="#241c14" stroke-width="1.7" stroke-linecap="round"/><line x1="20.7" y1="13" x2="22" y2="13" stroke="#241c14" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+            <figcaption>敌方 · 黄巾</figcaption>
+          </figure>
+        </div>
+        <dl>
+          <dt>武器</dt><dd>长剑带尖，自腰侧斜指左下</dd>
+          <dt>头饰</dt><dd>束发髻 + 朱红发带</dd>
+          <dt>体型</dt><dd>中等体型，收腰短袍</dd>
+          <dt>适用职业</dt><dd>剑客 / 剑豪</dd>
+        </dl>
+        <p class="intent">剑是武器三角的起点，造型最“标准”，玩家可以拿它当基准去比另外三个。剑尖刻意做出锐角三角，避免缩小时变成一根白棍。</p>
+      </article>
+      <article class="card">
+        <header class="card-head">
+          <h3>枪兵</h3>
+          <code>lancer</code>
+        </header>
+        <div class="icons">
+          <figure>
+            <div class="tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="160" height="160"><ellipse cx="20" cy="45" rx="10.5" ry="2.1" fill="#1a1410" opacity="0.22"/><path d="M24.6 18.2 L34.2 26 L32.8 38 L23 39.2 L21.9 27.6 Z" fill="#a8342a" stroke="#241c14" stroke-width="1.8" stroke-linejoin="round"/><path d="M27 20.8 L32 26.8 L31.2 35.4" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.22"/><line x1="17.2" y1="28.6" x2="15" y2="44.6" stroke="#241c14" stroke-width="6" stroke-linecap="round"/><line x1="17.2" y1="28.6" x2="15" y2="44.6" stroke="#1a3f63" stroke-width="3.6" stroke-linecap="round"/><line x1="22.8" y1="28.6" x2="24.8" y2="44.6" stroke="#241c14" stroke-width="6" stroke-linecap="round"/><line x1="22.8" y1="28.6" x2="24.8" y2="44.6" stroke="#1a3f63" stroke-width="3.6" stroke-linecap="round"/><line x1="13.2" y1="21.2" x2="12" y2="26" stroke="#241c14" stroke-width="5.4" stroke-linecap="round"/><line x1="13.2" y1="21.2" x2="12" y2="26" stroke="#2f6fae" stroke-width="3" stroke-linecap="round"/><path d="M13.4 19.4 L26.6 19.4 L25.4 28.8 L14.6 28.8 Z" fill="#2f6fae" stroke="#241c14" stroke-width="2.2" stroke-linejoin="round"/><path d="M14.700000000000001 20.3 L25.3 20.3" stroke="#59a0d8" stroke-width="1.5"/><rect x="14.4" y="25.2" width="11.200000000000001" height="3.1" rx="0.8" fill="#1a3f63" stroke="#241c14" stroke-width="1.2"/><ellipse cx="13.2" cy="20" rx="2.6" ry="2.2" fill="#59a0d8" stroke="#241c14" stroke-width="1.5"/><ellipse cx="26.8" cy="20" rx="2.6" ry="2.2" fill="#59a0d8" stroke="#241c14" stroke-width="1.5"/><line x1="6.6" y1="45.4" x2="28.4" y2="9.4" stroke="#241c14" stroke-width="4.6" stroke-linecap="round"/><line x1="6.6" y1="45.4" x2="28.4" y2="9.4" stroke="#8a5a30" stroke-width="2.3" stroke-linecap="round"/><polygon points="32.4,3.2 30.6,9.9 27.4,8.2" fill="#f0f6fb" stroke="#241c14" stroke-width="1.5" stroke-linejoin="round"/><path d="M28 10.4 Q24.6 13.2 23.4 16.6" fill="none" stroke="#b8342a" stroke-width="2.3" stroke-linecap="round"/><line x1="26.2" y1="21" x2="28.6" y2="25.6" stroke="#241c14" stroke-width="5.4" stroke-linecap="round"/><line x1="26.2" y1="21" x2="28.6" y2="25.6" stroke="#2f6fae" stroke-width="3" stroke-linecap="round"/><rect x="17.9" y="16.6" width="4.2" height="3.2" fill="#c99b76"/><circle cx="20" cy="11.9" r="6" fill="#f2cda6" stroke="#241c14" stroke-width="2"/><path d="M13.5 12.2 A6.5 6.5 0 0 1 26.5 12.2 L26.5 9.6 Q20 5 13.5 9.6 Z" fill="#2f6fae" stroke="#241c14" stroke-width="2" stroke-linejoin="round"/><path d="M20 5.2 Q20 2 23 1.6" fill="none" stroke="#b8342a" stroke-width="2.5" stroke-linecap="round"/><line x1="16.8" y1="13.6" x2="18.1" y2="13.6" stroke="#241c14" stroke-width="1.7" stroke-linecap="round"/><line x1="20.7" y1="13.6" x2="22" y2="13.6" stroke="#241c14" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+            <figcaption>我方 · 蜀汉</figcaption>
+          </figure>
+          <figure>
+            <div class="tile tile-enemy"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="160" height="160"><ellipse cx="20" cy="45" rx="10.5" ry="2.1" fill="#1a1410" opacity="0.22"/><path d="M24.6 18.2 L34.2 26 L32.8 38 L23 39.2 L21.9 27.6 Z" fill="#4e3a24" stroke="#241c14" stroke-width="1.8" stroke-linejoin="round"/><path d="M27 20.8 L32 26.8 L31.2 35.4" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.22"/><line x1="17.2" y1="28.6" x2="15" y2="44.6" stroke="#241c14" stroke-width="6" stroke-linecap="round"/><line x1="17.2" y1="28.6" x2="15" y2="44.6" stroke="#6f4a14" stroke-width="3.6" stroke-linecap="round"/><line x1="22.8" y1="28.6" x2="24.8" y2="44.6" stroke="#241c14" stroke-width="6" stroke-linecap="round"/><line x1="22.8" y1="28.6" x2="24.8" y2="44.6" stroke="#6f4a14" stroke-width="3.6" stroke-linecap="round"/><line x1="13.2" y1="21.2" x2="12" y2="26" stroke="#241c14" stroke-width="5.4" stroke-linecap="round"/><line x1="13.2" y1="21.2" x2="12" y2="26" stroke="#b8842a" stroke-width="3" stroke-linecap="round"/><path d="M13.4 19.4 L26.6 19.4 L25.4 28.8 L14.6 28.8 Z" fill="#b8842a" stroke="#241c14" stroke-width="2.2" stroke-linejoin="round"/><path d="M14.700000000000001 20.3 L25.3 20.3" stroke="#dcae52" stroke-width="1.5"/><rect x="14.4" y="25.2" width="11.200000000000001" height="3.1" rx="0.8" fill="#6f4a14" stroke="#241c14" stroke-width="1.2"/><ellipse cx="13.2" cy="20" rx="2.6" ry="2.2" fill="#dcae52" stroke="#241c14" stroke-width="1.5"/><ellipse cx="26.8" cy="20" rx="2.6" ry="2.2" fill="#dcae52" stroke="#241c14" stroke-width="1.5"/><line x1="6.6" y1="45.4" x2="28.4" y2="9.4" stroke="#241c14" stroke-width="4.6" stroke-linecap="round"/><line x1="6.6" y1="45.4" x2="28.4" y2="9.4" stroke="#8a5a30" stroke-width="2.3" stroke-linecap="round"/><polygon points="32.4,3.2 30.6,9.9 27.4,8.2" fill="#f0f6fb" stroke="#241c14" stroke-width="1.5" stroke-linejoin="round"/><path d="M28 10.4 Q24.6 13.2 23.4 16.6" fill="none" stroke="#b8342a" stroke-width="2.3" stroke-linecap="round"/><line x1="26.2" y1="21" x2="28.6" y2="25.6" stroke="#241c14" stroke-width="5.4" stroke-linecap="round"/><line x1="26.2" y1="21" x2="28.6" y2="25.6" stroke="#b8842a" stroke-width="3" stroke-linecap="round"/><rect x="17.9" y="16.6" width="4.2" height="3.2" fill="#c99b76"/><circle cx="20" cy="11.9" r="6" fill="#f2cda6" stroke="#241c14" stroke-width="2"/><path d="M13.5 12.2 A6.5 6.5 0 0 1 26.5 12.2 L26.5 9.6 Q20 5 13.5 9.6 Z" fill="#b8842a" stroke="#241c14" stroke-width="2" stroke-linejoin="round"/><path d="M20 5.2 Q20 2 23 1.6" fill="none" stroke="#b8342a" stroke-width="2.5" stroke-linecap="round"/><line x1="16.8" y1="13.6" x2="18.1" y2="13.6" stroke="#241c14" stroke-width="1.7" stroke-linecap="round"/><line x1="20.7" y1="13.6" x2="22" y2="13.6" stroke="#241c14" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+            <figcaption>敌方 · 黄巾</figcaption>
+          </figure>
+        </div>
+        <dl>
+          <dt>武器</dt><dd>长枪自左下斜贯右上，压在身前</dd>
+          <dt>头饰</dt><dd>圆盔 + 红缨</dd>
+          <dt>体型</dt><dd>中等体型，带护肩</dd>
+          <dt>适用职业</dt><dd>枪兵 / 龙枪骑 / 骑兵 / 轻骑</dd>
+        </dl>
+        <p class="intent">枪是本作最长的武器，斜跨整格形成一条贯穿画面的对角线。必须画在躯干之上 —— 放在身后会被身体吃掉大半。</p>
+      </article>
+      <article class="card">
+        <header class="card-head">
+          <h3>重兵</h3>
+          <code>heavy</code>
+        </header>
+        <div class="icons">
+          <figure>
+            <div class="tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="160" height="160"><ellipse cx="20" cy="45" rx="11.8" ry="2.1" fill="#1a1410" opacity="0.22"/><path d="M25 18 L35.4 25.6 L34.4 37.8 L24.2 39 L22.8 27.4 Z" fill="#a8342a" stroke="#241c14" stroke-width="1.8" stroke-linejoin="round"/><line x1="28.4" y1="45" x2="35" y2="12" stroke="#241c14" stroke-width="5" stroke-linecap="round"/><line x1="28.4" y1="45" x2="35" y2="12" stroke="#6b4220" stroke-width="2.6" stroke-linecap="round"/><path d="M35 11 C42 12 45.2 18.8 41.6 25 C37 21.6 34.6 15.4 33.6 12.2 Z" fill="#f0f6fb" stroke="#241c14" stroke-width="2" stroke-linejoin="round"/><path d="M36.2 14 C40 16 42 19.4 41.2 22.6" fill="none" stroke="#a8bac8" stroke-width="1.2" stroke-linecap="round"/><line x1="17.2" y1="28.6" x2="15" y2="44.6" stroke="#241c14" stroke-width="6.6" stroke-linecap="round"/><line x1="17.2" y1="28.6" x2="15" y2="44.6" stroke="#1a3f63" stroke-width="4.2" stroke-linecap="round"/><line x1="22.8" y1="28.6" x2="24.8" y2="44.6" stroke="#241c14" stroke-width="6.6" stroke-linecap="round"/><line x1="22.8" y1="28.6" x2="24.8" y2="44.6" stroke="#1a3f63" stroke-width="4.2" stroke-linecap="round"/><line x1="12.6" y1="21.4" x2="10.6" y2="27.4" stroke="#241c14" stroke-width="5.8" stroke-linecap="round"/><line x1="12.6" y1="21.4" x2="10.6" y2="27.4" stroke="#2f6fae" stroke-width="3.4" stroke-linecap="round"/><path d="M12 19 L28 19 L26.2 28.8 L13.8 28.8 Z" fill="#2f6fae" stroke="#241c14" stroke-width="2.3" stroke-linejoin="round"/><path d="M13.9 20.4 L26.1 20.4 L25.5 25 L14.5 25 Z" fill="#59a0d8" stroke="#241c14" stroke-width="1.2"/><rect x="13.6" y="25.2" width="12.8" height="3.3" rx="0.8" fill="#1a3f63" stroke="#241c14" stroke-width="1.2"/><ellipse cx="12.4" cy="20.2" rx="3.5" ry="2.9" fill="#59a0d8" stroke="#241c14" stroke-width="1.7"/><ellipse cx="27.6" cy="20.2" rx="3.5" ry="2.9" fill="#59a0d8" stroke="#241c14" stroke-width="1.7"/><line x1="27.2" y1="21.8" x2="29.4" y2="26.4" stroke="#241c14" stroke-width="5.8" stroke-linecap="round"/><line x1="27.2" y1="21.8" x2="29.4" y2="26.4" stroke="#2f6fae" stroke-width="3.4" stroke-linecap="round"/><rect x="17.9" y="16.7" width="4.2" height="3.2" fill="#c99b76"/><circle cx="20" cy="12" r="6.3" fill="#f2cda6" stroke="#241c14" stroke-width="2"/><path d="M13.2 11.6 A6.8 6.8 0 0 1 26.8 11.6 L28.2 13.8 L11.8 13.8 Z" fill="#2f6fae" stroke="#241c14" stroke-width="2" stroke-linejoin="round"/><line x1="12.6" y1="13.8" x2="13.1" y2="17.4" stroke="#1a3f63" stroke-width="2.1" stroke-linecap="round"/><line x1="27.4" y1="13.8" x2="26.9" y2="17.4" stroke="#1a3f63" stroke-width="2.1" stroke-linecap="round"/><line x1="16.8" y1="15" x2="18.1" y2="15" stroke="#241c14" stroke-width="1.7" stroke-linecap="round"/><line x1="20.7" y1="15" x2="22" y2="15" stroke="#241c14" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+            <figcaption>我方 · 蜀汉</figcaption>
+          </figure>
+          <figure>
+            <div class="tile tile-enemy"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="160" height="160"><ellipse cx="20" cy="45" rx="11.8" ry="2.1" fill="#1a1410" opacity="0.22"/><path d="M25 18 L35.4 25.6 L34.4 37.8 L24.2 39 L22.8 27.4 Z" fill="#4e3a24" stroke="#241c14" stroke-width="1.8" stroke-linejoin="round"/><line x1="28.4" y1="45" x2="35" y2="12" stroke="#241c14" stroke-width="5" stroke-linecap="round"/><line x1="28.4" y1="45" x2="35" y2="12" stroke="#6b4220" stroke-width="2.6" stroke-linecap="round"/><path d="M35 11 C42 12 45.2 18.8 41.6 25 C37 21.6 34.6 15.4 33.6 12.2 Z" fill="#f0f6fb" stroke="#241c14" stroke-width="2" stroke-linejoin="round"/><path d="M36.2 14 C40 16 42 19.4 41.2 22.6" fill="none" stroke="#a8bac8" stroke-width="1.2" stroke-linecap="round"/><line x1="17.2" y1="28.6" x2="15" y2="44.6" stroke="#241c14" stroke-width="6.6" stroke-linecap="round"/><line x1="17.2" y1="28.6" x2="15" y2="44.6" stroke="#6f4a14" stroke-width="4.2" stroke-linecap="round"/><line x1="22.8" y1="28.6" x2="24.8" y2="44.6" stroke="#241c14" stroke-width="6.6" stroke-linecap="round"/><line x1="22.8" y1="28.6" x2="24.8" y2="44.6" stroke="#6f4a14" stroke-width="4.2" stroke-linecap="round"/><line x1="12.6" y1="21.4" x2="10.6" y2="27.4" stroke="#241c14" stroke-width="5.8" stroke-linecap="round"/><line x1="12.6" y1="21.4" x2="10.6" y2="27.4" stroke="#b8842a" stroke-width="3.4" stroke-linecap="round"/><path d="M12 19 L28 19 L26.2 28.8 L13.8 28.8 Z" fill="#b8842a" stroke="#241c14" stroke-width="2.3" stroke-linejoin="round"/><path d="M13.9 20.4 L26.1 20.4 L25.5 25 L14.5 25 Z" fill="#dcae52" stroke="#241c14" stroke-width="1.2"/><rect x="13.6" y="25.2" width="12.8" height="3.3" rx="0.8" fill="#6f4a14" stroke="#241c14" stroke-width="1.2"/><ellipse cx="12.4" cy="20.2" rx="3.5" ry="2.9" fill="#dcae52" stroke="#241c14" stroke-width="1.7"/><ellipse cx="27.6" cy="20.2" rx="3.5" ry="2.9" fill="#dcae52" stroke="#241c14" stroke-width="1.7"/><line x1="27.2" y1="21.8" x2="29.4" y2="26.4" stroke="#241c14" stroke-width="5.8" stroke-linecap="round"/><line x1="27.2" y1="21.8" x2="29.4" y2="26.4" stroke="#b8842a" stroke-width="3.4" stroke-linecap="round"/><rect x="17.9" y="16.7" width="4.2" height="3.2" fill="#c99b76"/><circle cx="20" cy="12" r="6.3" fill="#f2cda6" stroke="#241c14" stroke-width="2"/><path d="M13.2 11.6 A6.8 6.8 0 0 1 26.8 11.6 L28.2 13.8 L11.8 13.8 Z" fill="#b8842a" stroke="#241c14" stroke-width="2" stroke-linejoin="round"/><line x1="12.6" y1="13.8" x2="13.1" y2="17.4" stroke="#6f4a14" stroke-width="2.1" stroke-linecap="round"/><line x1="27.4" y1="13.8" x2="26.9" y2="17.4" stroke="#6f4a14" stroke-width="2.1" stroke-linecap="round"/><line x1="16.8" y1="15" x2="18.1" y2="15" stroke="#241c14" stroke-width="1.7" stroke-linecap="round"/><line x1="20.7" y1="15" x2="22" y2="15" stroke="#241c14" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+            <figcaption>敌方 · 黄巾</figcaption>
+          </figure>
+        </div>
+        <dl>
+          <dt>武器</dt><dd>巨斧扛于右肩外侧，半月形大刃</dd>
+          <dt>头饰</dt><dd>宽檐盔 + 护颊</dd>
+          <dt>体型</dt><dd>加宽躯干 + 双肩甲，腿最粗</dd>
+          <dt>适用职业</dt><dd>重兵 / 虎卫</dd>
+        </dl>
+        <p class="intent">四个兵种里最“宽”的一个。斧刃面积刻意超过头部，靠体量而不是细节表达重量。</p>
+      </article>
+      <article class="card">
+        <header class="card-head">
+          <h3>弓手</h3>
+          <code>archer</code>
+        </header>
+        <div class="icons">
+          <figure>
+            <div class="tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="160" height="160"><ellipse cx="20" cy="45" rx="10.5" ry="2.1" fill="#1a1410" opacity="0.22"/><path d="M24.6 18.2 L34.2 26 L32.8 38 L23 39.2 L21.9 27.6 Z" fill="#a8342a" stroke="#241c14" stroke-width="1.8" stroke-linejoin="round"/><path d="M27 20.8 L32 26.8 L31.2 35.4" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.22"/><path d="M12.8 3.2 Q1.4 24 12.8 44.8" fill="none" stroke="#241c14" stroke-width="4.8" stroke-linecap="round"/><path d="M12.8 3.2 Q1.4 24 12.8 44.8" fill="none" stroke="#8a5a30" stroke-width="2.5" stroke-linecap="round"/><line x1="12.8" y1="3.8" x2="12.8" y2="44.2" stroke="#e8dfc8" stroke-width="1.1"/><line x1="26.6" y1="20.4" x2="32" y2="7.8" stroke="#241c14" stroke-width="2.5" stroke-linecap="round"/><line x1="26.6" y1="20.4" x2="32" y2="7.8" stroke="#cdb98f" stroke-width="1.2" stroke-linecap="round"/><path d="M32 7.8 L34.8 5 L33.6 9.4 Z" fill="#b8342a" stroke="#241c14" stroke-width="0.9"/><line x1="28.6" y1="19.6" x2="33.6" y2="9" stroke="#241c14" stroke-width="2.3" stroke-linecap="round"/><line x1="28.6" y1="19.6" x2="33.6" y2="9" stroke="#cdb98f" stroke-width="1.2" stroke-linecap="round"/><path d="M33.6 9 L36.4 6.2 L35.1 10.4 Z" fill="#b8342a" stroke="#241c14" stroke-width="0.9"/><line x1="17.2" y1="28.6" x2="15" y2="44.6" stroke="#241c14" stroke-width="5.699999999999999" stroke-linecap="round"/><line x1="17.2" y1="28.6" x2="15" y2="44.6" stroke="#1a3f63" stroke-width="3.3" stroke-linecap="round"/><line x1="22.8" y1="28.6" x2="24.8" y2="44.6" stroke="#241c14" stroke-width="5.699999999999999" stroke-linecap="round"/><line x1="22.8" y1="28.6" x2="24.8" y2="44.6" stroke="#1a3f63" stroke-width="3.3" stroke-linecap="round"/><line x1="13.2" y1="21.4" x2="12" y2="26.6" stroke="#241c14" stroke-width="5.199999999999999" stroke-linecap="round"/><line x1="13.2" y1="21.4" x2="12" y2="26.6" stroke="#2f6fae" stroke-width="2.8" stroke-linecap="round"/><path d="M13.6 19.4 L26.4 19.4 L25.8 28.8 L14.2 28.8 Z" fill="#2f6fae" stroke="#241c14" stroke-width="2.2" stroke-linejoin="round"/><path d="M14.9 20.3 L25.099999999999998 20.3" stroke="#59a0d8" stroke-width="1.5"/><rect x="14" y="25.2" width="12" height="3.1" rx="0.8" fill="#1a3f63" stroke="#241c14" stroke-width="1.2"/><path d="M14.8 21.4 L25.2 21.4" stroke="#59a0d8" stroke-width="1.4"/><path d="M14.4 23.8 L25.6 23.8" stroke="#59a0d8" stroke-width="1.4"/><line x1="26" y1="21.4" x2="27.2" y2="26.6" stroke="#241c14" stroke-width="5.199999999999999" stroke-linecap="round"/><line x1="26" y1="21.4" x2="27.2" y2="26.6" stroke="#2f6fae" stroke-width="2.8" stroke-linecap="round"/><rect x="17.9" y="16.6" width="4.2" height="3.2" fill="#c99b76"/><circle cx="20" cy="11.9" r="6" fill="#f2cda6" stroke="#241c14" stroke-width="2"/><path d="M13.7 10.9 A6.3 6.3 0 0 1 26.3 10.9 Q20 5.7 13.7 10.9 Z" fill="#241c14"/><line x1="14.1" y1="10.1" x2="25.9" y2="10.1" stroke="#1a3f63" stroke-width="1.9" stroke-linecap="round"/><line x1="16.8" y1="13" x2="18.1" y2="13" stroke="#241c14" stroke-width="1.7" stroke-linecap="round"/><line x1="20.7" y1="13" x2="22" y2="13" stroke="#241c14" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+            <figcaption>我方 · 蜀汉</figcaption>
+          </figure>
+          <figure>
+            <div class="tile tile-enemy"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="160" height="160"><ellipse cx="20" cy="45" rx="10.5" ry="2.1" fill="#1a1410" opacity="0.22"/><path d="M24.6 18.2 L34.2 26 L32.8 38 L23 39.2 L21.9 27.6 Z" fill="#4e3a24" stroke="#241c14" stroke-width="1.8" stroke-linejoin="round"/><path d="M27 20.8 L32 26.8 L31.2 35.4" fill="none" stroke="#ffffff" stroke-width="1.2" opacity="0.22"/><path d="M12.8 3.2 Q1.4 24 12.8 44.8" fill="none" stroke="#241c14" stroke-width="4.8" stroke-linecap="round"/><path d="M12.8 3.2 Q1.4 24 12.8 44.8" fill="none" stroke="#8a5a30" stroke-width="2.5" stroke-linecap="round"/><line x1="12.8" y1="3.8" x2="12.8" y2="44.2" stroke="#e8dfc8" stroke-width="1.1"/><line x1="26.6" y1="20.4" x2="32" y2="7.8" stroke="#241c14" stroke-width="2.5" stroke-linecap="round"/><line x1="26.6" y1="20.4" x2="32" y2="7.8" stroke="#cdb98f" stroke-width="1.2" stroke-linecap="round"/><path d="M32 7.8 L34.8 5 L33.6 9.4 Z" fill="#b8342a" stroke="#241c14" stroke-width="0.9"/><line x1="28.6" y1="19.6" x2="33.6" y2="9" stroke="#241c14" stroke-width="2.3" stroke-linecap="round"/><line x1="28.6" y1="19.6" x2="33.6" y2="9" stroke="#cdb98f" stroke-width="1.2" stroke-linecap="round"/><path d="M33.6 9 L36.4 6.2 L35.1 10.4 Z" fill="#b8342a" stroke="#241c14" stroke-width="0.9"/><line x1="17.2" y1="28.6" x2="15" y2="44.6" stroke="#241c14" stroke-width="5.699999999999999" stroke-linecap="round"/><line x1="17.2" y1="28.6" x2="15" y2="44.6" stroke="#6f4a14" stroke-width="3.3" stroke-linecap="round"/><line x1="22.8" y1="28.6" x2="24.8" y2="44.6" stroke="#241c14" stroke-width="5.699999999999999" stroke-linecap="round"/><line x1="22.8" y1="28.6" x2="24.8" y2="44.6" stroke="#6f4a14" stroke-width="3.3" stroke-linecap="round"/><line x1="13.2" y1="21.4" x2="12" y2="26.6" stroke="#241c14" stroke-width="5.199999999999999" stroke-linecap="round"/><line x1="13.2" y1="21.4" x2="12" y2="26.6" stroke="#b8842a" stroke-width="2.8" stroke-linecap="round"/><path d="M13.6 19.4 L26.4 19.4 L25.8 28.8 L14.2 28.8 Z" fill="#b8842a" stroke="#241c14" stroke-width="2.2" stroke-linejoin="round"/><path d="M14.9 20.3 L25.099999999999998 20.3" stroke="#dcae52" stroke-width="1.5"/><rect x="14" y="25.2" width="12" height="3.1" rx="0.8" fill="#6f4a14" stroke="#241c14" stroke-width="1.2"/><path d="M14.8 21.4 L25.2 21.4" stroke="#dcae52" stroke-width="1.4"/><path d="M14.4 23.8 L25.6 23.8" stroke="#dcae52" stroke-width="1.4"/><line x1="26" y1="21.4" x2="27.2" y2="26.6" stroke="#241c14" stroke-width="5.199999999999999" stroke-linecap="round"/><line x1="26" y1="21.4" x2="27.2" y2="26.6" stroke="#b8842a" stroke-width="2.8" stroke-linecap="round"/><rect x="17.9" y="16.6" width="4.2" height="3.2" fill="#c99b76"/><circle cx="20" cy="11.9" r="6" fill="#f2cda6" stroke="#241c14" stroke-width="2"/><path d="M13.7 10.9 A6.3 6.3 0 0 1 26.3 10.9 Q20 5.7 13.7 10.9 Z" fill="#8f3125"/><line x1="14.1" y1="10.1" x2="25.9" y2="10.1" stroke="#6f4a14" stroke-width="1.9" stroke-linecap="round"/><line x1="16.8" y1="13" x2="18.1" y2="13" stroke="#241c14" stroke-width="1.7" stroke-linecap="round"/><line x1="20.7" y1="13" x2="22" y2="13" stroke="#241c14" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+            <figcaption>敌方 · 黄巾</figcaption>
+          </figure>
+        </div>
+        <dl>
+          <dt>武器</dt><dd>左手持大弓，背上两支红羽箭</dd>
+          <dt>头饰</dt><dd>软帽 + 帽带</dd>
+          <dt>体型</dt><dd>最轻的轮廓，皮甲横纹</dd>
+          <dt>适用职业</dt><dd>弓手 / 神射</dd>
+        </dl>
+        <p class="intent">弓是全套里唯一的曲线，又位于身体左侧，形成独有的负形。箭羽用朱红点出，是画面里唯一的暖色焦点。</p>
+      </article>
+  </div>
+
+  <h2>阵营配色</h2>
+  <p class="lede" style="margin-bottom:16px">造型只有一份，阵营只换调色板。<strong>披风用对比色</strong>是关键 —— 之前披风和甲胄同为蓝色，远看糊成一团；改成朱红后剪影立刻立住了，这也是烈火之剑主角 Eliwood 的做法（蓝甲 + 红披风）。</p>
+  <div class="swatches">
+    
+        <div class="swatch">
+          <span class="chip" style="background:#2f6fae"></span>
+          <span class="sw-name">我方 甲胄</span>
+          <code>#2F6FAE</code>
+        </div>
+        <div class="swatch">
+          <span class="chip" style="background:#59a0d8"></span>
+          <span class="sw-name">我方 亮部</span>
+          <code>#59A0D8</code>
+        </div>
+        <div class="swatch">
+          <span class="chip" style="background:#1a3f63"></span>
+          <span class="sw-name">我方 裤腿</span>
+          <code>#1A3F63</code>
+        </div>
+        <div class="swatch">
+          <span class="chip" style="background:#a8342a"></span>
+          <span class="sw-name">我方 披风</span>
+          <code>#A8342A</code>
+        </div>
+        <div class="swatch">
+          <span class="chip" style="background:#b8842a"></span>
+          <span class="sw-name">敌方 袍服</span>
+          <code>#B8842A</code>
+        </div>
+        <div class="swatch">
+          <span class="chip" style="background:#dcae52"></span>
+          <span class="sw-name">敌方 亮部</span>
+          <code>#DCAE52</code>
+        </div>
+        <div class="swatch">
+          <span class="chip" style="background:#6f4a14"></span>
+          <span class="sw-name">敌方 裤腿</span>
+          <code>#6F4A14</code>
+        </div>
+        <div class="swatch">
+          <span class="chip" style="background:#8f3125"></span>
+          <span class="sw-name">敌方 头巾</span>
+          <code>#8F3125</code>
+        </div>
+        <div class="swatch">
+          <span class="chip" style="background:#4e3a24"></span>
+          <span class="sw-name">敌方 斗篷</span>
+          <code>#4E3A24</code>
+        </div>
+  </div>
+
+  <h2>通用色</h2>
+  <div class="swatches">
+    
+        <div class="swatch">
+          <span class="chip" style="background:#f2cda6"></span>
+          <span class="sw-name">肤色</span>
+          <code>#F2CDA6</code>
+        </div>
+        <div class="swatch">
+          <span class="chip" style="background:#c99b76"></span>
+          <span class="sw-name">肤色暗部</span>
+          <code>#C99B76</code>
+        </div>
+        <div class="swatch">
+          <span class="chip" style="background:#f0f6fb"></span>
+          <span class="sw-name">兵器钢</span>
+          <code>#F0F6FB</code>
+        </div>
+        <div class="swatch">
+          <span class="chip" style="background:#a8bac8"></span>
+          <span class="sw-name">钢暗部</span>
+          <code>#A8BAC8</code>
+        </div>
+        <div class="swatch">
+          <span class="chip" style="background:#8a5a30"></span>
+          <span class="sw-name">木杆</span>
+          <code>#8A5A30</code>
+        </div>
+        <div class="swatch">
+          <span class="chip" style="background:#d8a83c"></span>
+          <span class="sw-name">鎏金</span>
+          <code>#D8A83C</code>
+        </div>
+        <div class="swatch">
+          <span class="chip" style="background:#b8342a"></span>
+          <span class="sw-name">朱红</span>
+          <code>#B8342A</code>
+        </div>
+        <div class="swatch">
+          <span class="chip" style="background:#241c14"></span>
+          <span class="sw-name">轮廓</span>
+          <code>#241C14</code>
+        </div>
+  </div>
+
+  <h2>实现说明</h2>
+  <div class="note">
+    <ul>
+      <li><b>为什么是矢量而不是像素画</b>：一套造型代码能同时出 8 张变体，改一处颜色全阵营生效；将来换成正式美术资源，只需替换纹理，渲染层不用动。</li>
+      <li><b>光栅尺寸取 160 而不是 48</b>：图标在 104px 的棋格里要放大显示，如果按 48×48 光栅化再放大 1.8 倍，截图里会明显像素化。</li>
+      <li><b>绘制层级决定成败</b>：长枪最初画在躯干之后，被身体吃掉大半，几乎看不见；移到躯干之上后才完整。凡是横跨身体的武器，都必须后画。</li>
+      <li><b>描边用「先黑后彩」两层叠加</b>：先画宽 6–7px 的深色胶囊，再叠 3–4px 的亮色芯，得到带描边的立体感，比单纯 fill 更有厚度。</li>
+      <li><b>职业回退</b>：骑兵、谋士、医者、舞者等职业暂时复用剑客造型，由 <code>iconKindForClass</code> 的默认分支兜底。</li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

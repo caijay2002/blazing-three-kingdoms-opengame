@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>烈火三国 · 职业体系候选库</title>
+<style>
+  :root{
+    --bg:#f6f4ef; --paper:#fff; --ink:#1e2227; --ink-2:#4a5158; --ink-3:#7c848c;
+    --line:#e3ddd2; --red:#b5342c; --red-soft:#f7e9e7;
+    --gold:#8a6d3b; --gold-soft:#f5efe2; --blue:#2f5d8a; --blue-soft:#eaf1f7;
+    --green:#3d6b4a; --green-soft:#eaf3ed; --purple:#6b4a8a; --purple-soft:#f0eaf7;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.7;font-size:15px;
+    font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 28px 90px;}
+
+  .hero{padding:46px 0 28px;border-bottom:3px double var(--line);margin-bottom:30px;}
+  .kicker{font-size:12px;letter-spacing:.28em;color:var(--red);font-weight:700;margin-bottom:12px;}
+  h1{font-family:Georgia,"Songti SC",serif;font-size:42px;margin:0;line-height:1.15;letter-spacing:.04em;}
+  h1 .sub{display:block;font-size:14px;letter-spacing:.16em;color:var(--ink-3);font-weight:400;margin-top:10px;}
+  .lede{font-size:16px;color:var(--ink-2);max-width:840px;margin:18px 0 0;border-left:3px solid var(--red);padding-left:16px;}
+
+  .verdict{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 8px;}
+  .vcard{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px;}
+  .vcard .n{font-family:Georgia,serif;font-size:28px;color:var(--red);line-height:1;font-weight:700;}
+  .vcard .l{font-size:12.5px;color:var(--ink-3);margin-top:6px;}
+
+  h2{font-family:Georgia,"Songti SC",serif;font-size:25px;margin:44px 0 6px;
+    padding-bottom:9px;border-bottom:1px solid var(--line);}
+  h2 .num{color:var(--red);font-size:15px;margin-right:9px;font-family:system-ui,sans-serif;}
+  h3{font-size:16px;margin:26px 0 8px;}
+  h3::before{content:"";display:inline-block;width:4px;height:14px;background:var(--red);
+    margin-right:8px;vertical-align:-2px;border-radius:1px;}
+  p{margin:9px 0;color:var(--ink-2);}
+  strong{color:var(--ink);}
+  .note{font-size:13px;color:var(--ink-3);}
+
+  /* 体系总览 */
+  .systems{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0;}
+  .sys{border-radius:10px;padding:15px 17px;border:1px solid var(--line);background:var(--paper);cursor:pointer;transition:.15s;}
+  .sys:hover{transform:translateY(-2px);box-shadow:0 3px 12px rgba(0,0,0,.06);}
+  .sys .t{font-size:15px;font-weight:600;margin-bottom:4px;}
+  .sys .d{font-size:12.5px;color:var(--ink-3);line-height:1.6;}
+  .sys .cnt{font-size:11.5px;color:var(--red);font-weight:700;margin-top:8px;letter-spacing:.05em;}
+
+  /* 筛选栏 */
+  .filters{position:sticky;top:0;z-index:20;background:rgba(246,244,239,.97);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:12px 0;margin:26px 0 20px;
+    display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+  .chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;
+    padding:6px 14px;font-size:13px;cursor:pointer;font-family:inherit;color:var(--ink-2);transition:.15s;}
+  .chip:hover{border-color:var(--gold);}
+  .chip.on{background:var(--red);color:#fff;border-color:var(--red);}
+  .chip.reset{background:var(--gold-soft);color:var(--gold);border-color:#e0cfae;font-weight:600;}
+
+  /* 职业树 */
+  .line{background:var(--paper);border:1px solid var(--line);border-radius:12px;
+    padding:22px 24px;margin-bottom:16px;}
+  .line-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px;}
+  .base{font-family:Georgia,"Songti SC",serif;font-size:21px;font-weight:700;}
+  .tag{font-size:11px;padding:2px 9px;border-radius:999px;font-weight:600;}
+  .tag.w{background:var(--blue-soft);color:var(--blue);}
+  .tag.s{background:var(--green-soft);color:var(--green);}
+  .tag.existing{background:var(--red-soft);color:var(--red);}
+  .tag.new{background:var(--gold-soft);color:var(--gold);}
+  .tag.role{background:#eef1f4;color:#5a6570;}
+  .line-desc{font-size:13.5px;color:var(--ink-2);margin:2px 0 14px;}
+  .line-desc em{color:var(--gold);font-style:normal;font-size:12.5px;}
+
+  .tree{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;}
+  .branch{border:1px solid var(--line);border-radius:9px;padding:13px 15px;background:#fcfbf8;}
+  .branch .t2{font-size:14.5px;font-weight:600;color:var(--ink);margin-bottom:3px;}
+  .branch .t2 .arrow{color:var(--gold);font-weight:400;margin-right:5px;}
+  .branch .meta{font-size:12px;color:var(--ink-3);margin-bottom:7px;}
+  .branch .t3{font-size:12.5px;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:7px;}
+  .branch .t3 b{color:var(--red);font-weight:600;}
+  .branch .hero{font-size:12px;color:var(--gold);margin-top:6px;}
+
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.5px;background:var(--paper);}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{background:#faf8f4;font-size:12.5px;color:var(--ink-2);font-weight:700;border-bottom:1.5px solid var(--line);}
+  tbody tr:last-child td{border-bottom:none;}
+  .hidden{display:none !important;}
+
+  .callout{border-left:3px solid var(--gold);background:var(--gold-soft);padding:14px 18px;
+    border-radius:0 8px 8px 0;margin:18px 0;font-size:14px;color:var(--ink-2);}
+  .callout.red{border-color:var(--red);background:var(--red-soft);}
+
+  footer{text-align:center;color:var(--ink-3);font-size:12px;padding:26px 0 0;border-top:1px solid var(--line);margin-top:40px;}
+  @media(max-width:900px){
+    .verdict{grid-template-columns:repeat(2,1fr);}
+    .systems{grid-template-columns:1fr 1fr;}
+  }
+  @media(max-width:640px){
+    .wrap{padding:0 14px 60px;} h1{font-size:30px;}
+    .systems,.verdict{grid-template-columns:1fr;}
+    .line{padding:16px;}
+    table{font-size:12.5px;} th,td{padding:7px 8px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">职业体系 · 候选库 v1.0</div>
+  <h1>烈火三国<span class="sub">—— 职业与转职树 · 全候选库 ——</span></h1>
+  <p class="lede">六大体系、<strong>18 条基础职业线</strong>、<strong>41 个一转</strong>、<strong>41 个二转</strong>，全部取自汉末三国真实兵种与官职。标记 <span class="tag existing">已定稿</span> 的是原设计文档里已确认的 8 条，标 <span class="tag new">候选</span> 的是本版新增，供你筛选。</p>
+</header>
+
+<div class="verdict">
+  <div class="vcard"><div class="n">18</div><div class="l">基础职业线</div></div>
+  <div class="vcard"><div class="n">41</div><div class="l">一转方向</div></div>
+  <div class="vcard"><div class="n">41</div><div class="l">二转 / 专属</div></div>
+  <div class="vcard"><div class="n">6</div><div class="l">作战体系</div></div>
+</div>
+
+<h2><span class="num">01</span>六大体系总览</h2>
+<p>按战场职能划分。点任一体系可筛选下方职业树。</p>
+<div class="systems" id="systems">
+  <div class="sys" data-sys="step"><div class="t">甲 · 步战体系</div><div class="d">正面接战的主力，扛线与破阵。三国战场的绝对主体。</div><div class="cnt">5 条基础线 · 14 一转</div></div>
+  <div class="sys" data-sys="ranged"><div class="t">乙 · 远程体系</div><div class="d">弓、弩、砲。汉军以强弩闻名，"万弩齐发"是真实战术。</div><div class="cnt">3 条基础线 · 6 一转</div></div>
+  <div class="sys" data-sys="cavalry"><div class="t">丙 · 骑战体系</div><div class="d">轻骑游击、重骑冲阵。决定战场节奏的机动力量。</div><div class="cnt">2 条基础线 · 4 一转</div></div>
+  <div class="sys" data-sys="strategy"><div class="t">丁 · 谋略体系</div><div class="d">火计、王道、妖术、纵横。不靠刀剑改变战局。</div><div class="cnt">2 条基础线 · 5 一转</div></div>
+  <div class="sys" data-sys="support"><div class="t">戊 · 辅佐体系</div><div class="d">医、舞、匠。续航、再动、器械支援。</div><div class="cnt">3 条基础线 · 6 一转</div></div>
+  <div class="sys" data-sys="special"><div class="t">己 · 奇兵体系</div><div class="d">刺客、水军、驯兽。地形与规则之外的胜负手。</div><div class="cnt">3 条基础线 · 6 一转</div></div>
+</div>
+
+<div class="filters" id="filters">
+  <span class="note" style="margin-right:6px;">筛选：</span>
+  <button class="chip on" data-f="all">全部</button>
+  <button class="chip" data-f="step">步战</button>
+  <button class="chip" data-f="ranged">远程</button>
+  <button class="chip" data-f="cavalry">骑战</button>
+  <button class="chip" data-f="strategy">谋略</button>
+  <button class="chip" data-f="support">辅佐</button>
+  <button class="chip" data-f="special">奇兵</button>
+  <button class="chip" data-f="existing">仅已定稿</button>
+  <button class="chip reset" data-f="clear">重置</button>
+</div>
+
+<h2><span class="num">02</span>职业树 · 全候选</h2>
+<p class="note">结构：基础职业 →（10 级转职）→ 一转 →（专属兵符 / 剧情条件）→ 二转。</p>
+
+<!-- ========== 甲 步战 ========== -->
+<div class="line" data-sys="step" data-ex="1">
+  <div class="line-head">
+    <span class="base">刀盾兵</span>
+    <span class="tag w">剑 / 盾</span><span class="tag role">前排 · 抗线</span>
+    <span class="tag existing">已定稿（原「剑客」）</span>
+  </div>
+  <p class="line-desc">手持环首刀与盾的汉军标准步兵。攻守平衡，是新手最容易上手的职业。<em>代表：刘备、姜维、曹仁</em></p>
+  <div class="tree">
+    <div class="branch"><div class="t2"><span class="arrow">→</span>刀盾手</div><div class="meta">剑 / 盾 · 防御特化</div><div class="t3">二转：<b>陷阵兵</b>（受击反击、越战越勇）</div><div class="hero">高顺 · 陷阵营</div></div>
+    <div class="branch"><div class="t2"><span class="arrow">→</span>剑豪</div><div class="meta">剑 · 攻击特化</div><div class="t3">二转：<b>剑圣</b>（连续斩击、高必杀）</div><div class="hero">刘备、姜维</div></div>
+    <div class="branch"><div class="t2"><span class="arrow">→</span>先登死士</div><div class="meta">剑 / 登城 · 攻城特化</div><div class="t3">二转：<b>先登营</b>（无视地形、首击必中）</div><div class="hero">麴义 · 先登死士</div></div>
+  </div>
+</div>
+
+<div class="line" data-sys="step" data-ex="1">
+  <div class="line-head">
+    <span class="base">长枪兵</span>
+    <span class="tag w">枪</span><span class="tag role">前排 · 反骑</span>
+    <span class="tag existing">已定稿</span>
+  </div>
+  <p class="line-desc">两丈长矛结成枪阵，专克骑兵。攻击距离 1–2 格，是对抗骑战体系的核心。<em>代表：赵云、张辽、张飞</em></p>
+  <div class="tree">
+    <div class="branch"><div class="t2"><span class="arrow">→</span>长枪手</div><div class="meta">枪 · 阵型特化</div><div class="t3">二转：<b>枪阵都督</b>（相邻友军共享防御）</div><div class="hero">张郃</div></div>
+    <div class="branch"><div class="t2"><span class="arrow">→</span>枪骑</div><div class="meta">枪 · 骑乘</div><div class="t3">二转：<b>龙胆将</b>（冲锋贯穿、单骑破阵）</div><div class="hero">赵云、张辽</div></div>
+    <div class="branch"><div class="t2"><span class="arrow">→</span>拒马兵</div><div class="meta">枪 · 防守反击</div><div class="t3">二转：<b>铁壁将</b>（无法被击退、拦停冲锋）</div><div class="hero">曹仁</div></div>
+  </div>
+</div>
+
+<div class="line" data-sys="step" data-ex="1">
+  <div class="line-head">
+    <span class="base">戟兵</span>
+    <span class="tag w">戟 / 斧</span><span class="tag role">前排 · 破甲</span>
+    <span class="tag existing">已定稿（原「重兵」）</span>
+  </div>
+  <p class="line-desc">戟可勾可刺，是汉末最凶悍的近战兵器。高攻低速，破甲能力强。<em>代表：关羽、许褚、典韦、吕布</em></p>
+  <div class="tree">
+    <div class="branch"><div class="t2"><span class="arrow">→</span>虎卫</div><div class="meta">戟 / 斧 · 重装护卫</div><div class="t3">二转：<b>虎痴</b>（护主、代伤）</div><div class="hero">许褚、典韦</div></div>
+    <div class="branch"><div class="t2"><span class="arrow">→</span>武圣</div><div class="meta">长刀 · 专属</div><div class="t3">二转：<b>青龙武圣</b>（青龙偃月刀 · 拖刀计）</div><div class="hero">关羽（专属）</div></div>
+    <div class="branch"><div class="t2"><span class="arrow">→</span>飞将</div><div class="meta">戟 / 骑 · 无双</div><div class="t3">二转：<b>无双飞将</b>（方天画戟 · 连击两次）</div><div class="hero">吕布（条件招募）</div></div>
+  </div>
+</div>
+
+<div class="line" data-sys="step" data-ex="0">
+  <div class="line-head">
+    <span class="base">朴刀兵</span>
+    <span class="tag w">短兵 / 刀</span><span class="tag role">游击 · 近战爆发</span>
+    <span class="tag new">候选</span>
+  </div>
+  <p class="line-desc">民间朴刀，轻便廉价，适合山地与巷战。移动力高，但防御薄。<em>代表：甘宁、周泰</em></p>
+  <div class="tree">
+    <div class="branch"><div class="t2"><span class="arrow">→</span>游侠</div><div class="meta">短兵 · 机动</div><div class="t3">二转：<b>锦帆贼</b>（水域移动、掠夺）</div><div class="hero">甘宁</div></div>
+    <div class="branch"><div class="t2"><span class="arrow">→</span>短兵卫</div><div class="meta">短兵 · 贴身</div><div class="t3">二转：<b>恶来</b>（濒死爆发、无视疼痛）</div><div class="hero">周泰</div></div>
+  </div>
+</div>
+
+<div class="line" data-sys="step" data-ex="0">
+  <div class="line-head">
+    <span class="base">蛮兵</span>
+    <span class="tag w">斧 / 锤</span><span class="tag role">前排 · 高血</span>
+    <span class="tag new">候选</span>
+  </div>
+  <p class="line-desc">南蛮、山越的部族战士。血厚、攻高，但命中与机动偏低，惧火。<em>代表：孟获、沙摩柯</em></p>
+  <div class="tree">
+    <div class="branch"><div class="t2"><span class="arrow">→</span>藤甲兵</div><div class="meta">斧 · 高防</div><div class="t3">二转：<b>藤甲锐士</b>（远程减伤极高，怕火攻）</div><div class="hero">兀突骨</div></div>
+    <div class="branch"><div class="t2"><span class="arrow">→</span>象兵</div><div class="meta">巨兽 · 冲撞</div><div class="t3">二转：<b>象阵统领</b>（冲撞贯穿、震慑降士气）</div><div class="hero">木鹿大王</div></div>
+    <div class="branch"><div class="t2"><span class="arrow">→</span>蛮王卫</div><div class="meta">斧 · 统率</div><div class="t3">二转：<b>南蛮王</b>（全军蛮兵加成）</div><div class="hero">孟获</div></div>
+  </div>
+</div>
+
+<!-- ========== 乙 远程 ========== -->
+<div class="line" data-sys="ranged" data-ex="1">
+  <div class="line-head">
+    <span class="base">弓手</span>
+    <span class="tag w">弓</span><span class="tag role">后排 · 输出</span>
+    <span class="tag existing">已定稿</span>
+  </div>
+  <p class="line-desc">射程 2–3 格，对骑兵有特效。近战贴脸即死，需要前排保护。<em>代表：黄忠、太史慈</em></p>
+  <div class="tree">
+    <div class="branch"><div class="t2"><span class="arrow">→</span>神射手</div><div class="meta">弓 · 命中特化</div><div class="t3">二转：<b>落雁手</b>（超远射程、狙击主将）</div><div class="hero">黄忠、太史慈</div></div>
+    <div class="branch"><div class="t2"><span class="arrow">→</span>弓骑</div><div class="meta">弓 · 骑乘</div><div class="t3">二转：<b>白马义从</b>（边射边退、骑射无双）</div><div class="hero">公孙瓒、夏侯渊</div></div>
+  </div>
+</div>
+
+<div class="line" data-sys="ranged" data-ex="1">
+  <div class="line-head">
+    <span class="base">弩兵</span>
+    <span class="tag w">弩</span><span class="tag role">后排 · 破甲</span>
+    <span class="tag existing">已定稿（原「连弩将」为二转）</span>
+  </div>
+  <p class="line-desc">汉军王牌。弩威力大、可穿甲，但装填慢、射速低。<em>代表：诸葛亮、马钧</em></p>
+  <div class="tree">
+    <div class="branch"><div class="t2"><span class="arrow">→</span>强弩手</div><div class="meta">弩 · 破甲</div><div class="t3">二转：<b>连弩将</b>（元戎弩 · 一次三连射）</div><div class="hero">诸葛亮</div></div>
+    <div class="branch"><div class="t2"><span class="arrow">→</span>床弩手</div><div class="meta">器械 · 穿透</div><div class="t3">二转：<b>弩砲都督</b>（直线贯穿多个单位）</div><div class="hero">马钧</div></div>
+  </div>
+</div>
+
+<div class="line" data-sys="ranged" data-ex="0">
+  <div class="line-head">
+    <span class="base">砲手</span>
+    <span class="tag w">器械 / 火油</span><span class="tag role">攻城 · 范围</span>
+    <span class="tag new">候选</span>
+  </div>
+  <p class="line-desc">投石与火油。射程远、范围伤害，但移动极慢、无法近战。<em>代表：曹操攻城部队</em></p>
+  <div class="tree">
+    <div class="branch"><div class="t2"><span class="arrow">→</span>投石手</div><div class="meta">器械 · 攻墙</div><div class="t3">二转：<b>霹雳车将</b>（对建筑/城墙双倍伤害）</div><div class="hero">曹操军</div></div>
+    <div class="branch"><div class="t2"><span class="arrow">→</span>火油兵</div><div class="meta">火攻 · 范围</div><div class="t3">二转：<b>火船都督</b>（点燃地形、火烧连营）</div><div class="hero">黄盖、周瑜</div></div>
+  </div>
+</div>
+
+<!-- ========== 丙 骑战 ========== -->
+<div class="line" data-sys="cavalry" data-ex="1">
+  <div class="line-head">
+    <span class="base">轻骑</span>
+    <span class="tag w">枪 / 剑</span><span class="tag role">机动 · 突袭</span>
+    <span class="tag existing">已定稿</span>
+  </div>
+  <p class="line-desc">移动 6–7 格，战场上的快速反应部队。绕后切远程，是战棋中价值最高的单位之一。<em>代表：马超、夏侯渊</em></p>
+  <div class="tree">
+    <div class="branch"><div class="t2"><span class="arrow">→</span>突骑</div><div class="meta">枪 · 冲锋</div><div class="t3">二转：<b>虎豹骑</b>（冲锋距离越远伤害越高）</div><div class="hero">曹纯 · 虎豹骑</div></div>
+    <div class="branch"><div class="t2"><span class="arrow">→</span>游骑</div><div class="meta">剑 · 骚扰</div><div class="t3">二转：<b>西凉铁骑</b>（击破后再移动）</div><div class="hero">马超</div></div>
+  </div>
+</div>
+
+<div class="line" data-sys="cavalry" data-ex="0">
+  <div class="line-head">
+    <span class="base">重骑</span>
+    <span class="tag w">长兵 / 骑枪</span><span class="tag role">冲阵 · 破线</span>
+    <span class="tag new">候选</span>
+  </div>
+  <p class="line-desc">人马俱甲，一次冲锋可撕开整条战线。但转向慢、怕枪阵与陷坑。<em>代表：曹真、公孙瓒</em></p>
+  <div class="tree">
+    <div class="branch"><div class="t2"><span class="arrow">→</span>铁骑</div><div class="meta">骑枪 · 冲撞</div><div class="t3">二转：<b>铁浮屠</b>（撞开路径上所有单位）</div><div class="hero">曹真</div></div>
+    <div class="branch"><div class="t2"><span class="arrow">→</span>甲骑</div><div class="meta">骑枪 · 防高</div><div class="t3">二转：<b>白马义从</b>（远程减伤、白皙骑兵）</div><div class="hero">公孙瓒</div></div>
+  </div>
+</div>
+
+<!-- ========== 丁 谋略 ========== -->
+<div class="line" data-sys="strategy" data-ex="1">
+  <div class="line-head">
+    <span class="base">谋士</span>
+    <span class="tag w">火计 / 王道 / 妖术</span><span class="tag role">法术 · 控场</span>
+    <span class="tag existing">已定稿</span>
+  </div>
+  <p class="line-desc">谋略三角：火计克王道、王道克妖术、妖术克火计。伤害看"智"，不看"力"。<em>代表：诸葛亮、郭嘉、周瑜、司马懿</em></p>
+  <div class="tree">
+    <div class="branch"><div class="t2"><span class="arrow">→</span>军师</div><div class="meta">火计 · 范围</div><div class="t3">二转：<b>卧龙</b>（借东风、全图火势蔓延）</div><div class="hero">诸葛亮、周瑜</div></div>
+    <div class="branch"><div class="t2"><span class="arrow">→</span>术士</div><div class="meta">妖术 · debuff</div><div class="t3">二转：<b>大贤良师</b>（召唤黄巾、群体混乱）</div><div class="hero">张角、庞统</div></div>
+    <div class="branch"><div class="t2"><span class="arrow">→</span>谋主</div><div class="meta">王道 · 增益</div><div class="t3">二转：<b>算无遗策</b>（预判敌方行动、先手）</div><div class="hero">郭嘉、荀彧</div></div>
+  </div>
+</div>
+
+<div class="line" data-sys="strategy" data-ex="0">
+  <div class="line-head">
+    <span class="base">说客</span>
+    <span class="tag w">舌战 / 降服</span><span class="tag role">劝降 · 控场</span>
+    <span class="tag new">候选</span>
+  </div>
+  <p class="line-desc">不以刀兵取胜。可劝降敌方单位、降低士气、触发内应。战棋里极少见，但极具三国特色。<em>代表：诸葛亮、鲁肃、陈宫</em></p>
+  <div class="tree">
+    <div class="branch"><div class="t2"><span class="arrow">→</span>纵横家</div><div class="meta">舌战 · 劝降</div><div class="t3">二转：<b>纵横天下</b>（低血敌人可直接策反）</div><div class="hero">诸葛亮、鲁肃</div></div>
+    <div class="branch"><div class="t2"><span class="arrow">→</span>间者</div><div class="meta">离间 · 情报</div><div class="t3">二转：<b>影主</b>（揭示全图敌情、挑拨内斗）</div><div class="hero">陈宫、贾诩</div></div>
+  </div>
+</div>
+
+<!-- ========== 戊 辅佐 ========== -->
+<div class="line" data-sys="support" data-ex="1">
+  <div class="line-head">
+    <span class="base">医者</span>
+    <span class="tag w">王道（治疗）</span><span class="tag role">治疗 · 续航</span>
+    <span class="tag existing">已定稿</span>
+  </div>
+  <p class="line-desc">唯一能主动恢复 HP 的职业。在永久死亡机制下，价值被无限放大。<em>代表：华佗、张仲景</em></p>
+  <div class="tree">
+    <div class="branch"><div class="t2"><span class="arrow">→</span>名医</div><div class="meta">王道 · 单体治疗</div><div class="t3">二转：<b>神医</b>（解除异常、群体回复）</div><div class="hero">华佗</div></div>
+    <div class="branch"><div class="t2"><span class="arrow">→</span>方士</div><div class="meta">王道 · 药与毒</div><div class="t3">二转：<b>仙医</b>（复活一次、毒雾）</div><div class="hero">张仲景、于吉</div></div>
+  </div>
+</div>
+
+<div class="line" data-sys="support" data-ex="1">
+  <div class="line-head">
+    <span class="base">舞者</span>
+    <span class="tag w">—</span><span class="tag role">再动 · 增益</span>
+    <span class="tag existing">已定稿</span>
+  </div>
+  <p class="line-desc">让已行动友军再动一次。火纹体系里最强的战术单位，一次再动可逆转战局。<em>代表：貂蝉、大乔小乔</em></p>
+  <div class="tree">
+    <div class="branch"><div class="t2"><span class="arrow">→</span>舞姬</div><div class="meta">再动 · 单体</div><div class="t3">二转：<b>天女</b>（再动 + 附加增益）</div><div class="hero">貂蝉</div></div>
+    <div class="branch"><div class="t2"><span class="arrow">→</span>乐师</div><div class="meta">增益 · 群体</div><div class="t3">二转：<b>乐圣</b>（全场士气 +、解除恐惧）</div><div class="hero">蔡文姬、嵇康</div></div>
+  </div>
+</div>
+
+<div class="line" data-sys="support" data-ex="0">
+  <div class="line-head">
+    <span class="base">匠师</span>
+    <span class="tag w">器械 / 增益</span><span class="tag role">建造 · 支援</span>
+    <span class="tag new">候选</span>
+  </div>
+  <p class="line-desc">在战场上建造箭塔、拒马、云梯。改变地形的职业，对战术多样性贡献极大。<em>代表：马钧、蒲元</em></p>
+  <div class="tree">
+    <div class="branch"><div class="t2"><span class="arrow">→</span>军械师</div><div class="meta">建造 · 塔防</div><div class="t3">二转：<b>神匠</b>（一次建两座工事）</div><div class="hero">马钧、蒲元</div></div>
+    <div class="branch"><div class="t2"><span class="arrow">→</span>军医官</div><div class="meta">补给 · 修复</div><div class="t3">二转：<b>辎重都督</b>（全军补给、修复装备）</div><div class="hero">糜竺</div></div>
+  </div>
+</div>
+
+<!-- ========== 己 奇兵 ========== -->
+<div class="line" data-sys="special" data-ex="0">
+  <div class="line-head">
+    <span class="base">刺客</span>
+    <span class="tag w">短兵 / 暗器</span><span class="tag role">刺杀 · 高机动</span>
+    <span class="tag new">候选</span>
+  </div>
+  <p class="line-desc">潜行接近，一击必杀。对主将特攻，但正面战斗极弱。<em>代表：吕布（刺杀董卓）、曹操（七星刀）</em></p>
+  <div class="tree">
+    <div class="branch"><div class="t2"><span class="arrow">→</span>死士</div><div class="meta">短兵 · 自爆</div><div class="t3">二转：<b>死士统领</b>（濒死时同归于尽）</div><div class="hero">—</div></div>
+    <div class="branch"><div class="t2"><span class="arrow">→</span>影卫</div><div class="meta">暗器 · 潜行</div><div class="t3">二转：<b>影主</b>（隐身、无视地形）</div><div class="hero">曹操影卫</div></div>
+  </div>
+</div>
+
+<div class="line" data-sys="special" data-ex="0">
+  <div class="line-head">
+    <span class="base">水军</span>
+    <span class="tag w">枪 / 弓</span><span class="tag role">水域 · 特殊地形</span>
+    <span class="tag new">候选</span>
+  </div>
+  <p class="line-desc">在河流、湖泊地形获得巨大加成，陆地上则受限。赤壁、夷陵这类关卡的决定性兵种。<em>代表：周瑜、甘宁、黄盖</em></p>
+  <div class="tree">
+    <div class="branch"><div class="t2"><span class="arrow">→</span>楼船士</div><div class="meta">水战 · 远程</div><div class="t3">二转：<b>水师都督</b>（水战射程 +2、火船）</div><div class="hero">周瑜、黄盖</div></div>
+    <div class="branch"><div class="t2"><span class="arrow">→</span>水鬼</div><div class="meta">水战 · 潜行</div><div class="t3">二转：<b>锦帆水鬼</b>（潜入水中、无视水域移动）</div><div class="hero">甘宁</div></div>
+  </div>
+</div>
+
+<div class="line" data-sys="special" data-ex="0">
+  <div class="line-head">
+    <span class="base">驯兽师</span>
+    <span class="tag w">兽 / 召唤</span><span class="tag role">召唤 · 控制</span>
+    <span class="tag new">候选</span>
+  </div>
+  <p class="line-desc">驱使虎豹、战马、猎犬。相当于"自带一个小队"，但操作复杂。<em>代表：南蛮诸将、曹纯</em></p>
+  <div class="tree">
+    <div class="branch"><div class="t2"><span class="arrow">→</span>虎豹驯者</div><div class="meta">兽 · 突击</div><div class="t3">二转：<b>虎豹统领</b>（召唤虎豹骑）</div><div class="hero">曹纯</div></div>
+    <div class="branch"><div class="t2"><span class="arrow">→</span>象奴</div><div class="meta">巨兽 · 控场</div><div class="t3">二转：<b>万兽王</b>（召唤象兵、震慑）</div><div class="hero">木鹿大王</div></div>
+  </div>
+</div>
+
+<h2><span class="num">03</span>与现有设计的关系</h2>
+<table>
+  <thead><tr><th>原设计 8 条</th><th>本版处理</th><th>变化</th></tr></thead>
+  <tbody>
+    <tr><td>剑客</td><td>拆为「刀盾兵」基础，保留「剑豪→剑圣」为一转/二转</td><td>增加了陷阵兵、先登死士两条分支</td></tr>
+    <tr><td>枪兵</td><td>保留为「长枪兵」，枪骑独立成支</td><td>增加了枪阵都督、铁壁将</td></tr>
+    <tr><td>重兵</td><td>正名为「戟兵」（戟是汉末真实主战兵器）</td><td>武圣、飞将变为专属二转</td></tr>
+    <tr><td>弓手</td><td>保留，弓骑独立</td><td>新增白马义从</td></tr>
+    <tr><td>骑兵</td><td>拆成「轻骑」「重骑」两条线</td><td>虎豹骑、铁浮屠成为二转</td></tr>
+    <tr><td>谋士</td><td>保留，且分出军师/术士/谋主三条</td><td>说客独立成线</td></tr>
+    <tr><td>医者</td><td>保留</td><td>神医、仙医两级</td></tr>
+    <tr><td>舞者</td><td>保留</td><td>新增乐师分支</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="num">04</span>筛选建议</h2>
+<div class="callout red">
+<strong>如果只能保留 10 条基础线</strong>（推荐，对应 36 名角色）：<br>
+刀盾兵、长枪兵、戟兵、弓手、弩兵、轻骑、重骑、谋士、医者、舞者。<br>
+这 10 条覆盖了攻/防/远程/机动/法系/治疗/再动全部战术位，且都有明确的三国原型。
+</div>
+<div class="callout">
+<strong>如果追求"三国味"而不是"平衡性"</strong>，优先加：说客（舌战劝降，战棋里罕见）、水军（赤壁/夷陵关卡刚需）、蛮兵（南蛮线剧情需要）。<br>
+<strong>如果担心工作量</strong>，先砍：匠师（建造系统复杂）、驯兽师（召唤物要额外 AI）、砲手（攻城器械在城市关才有用）。
+</div>
+
+<h3>按"战术定位"快速对照</h3>
+<table>
+  <thead><tr><th>需要的战术位</th><th>可选职业</th></tr></thead>
+  <tbody>
+    <tr><td>扛线 / 吸收伤害</td><td>刀盾兵、长枪兵（拒马）、戟兵（虎卫）、重骑、蛮兵（藤甲）</td></tr>
+    <tr><td>单体爆发</td><td>戟兵（武圣/飞将）、剑豪、刺客、朴刀兵</td></tr>
+    <tr><td>范围伤害</td><td>谋士（军师/术士）、砲手、弩兵（床弩）</td></tr>
+    <tr><td>远程消耗</td><td>弓手、弩兵、弓骑、水军（楼船）</td></tr>
+    <tr><td>机动突袭</td><td>轻骑、重骑、刺客、朴刀兵（游侠）</td></tr>
+    <tr><td>治疗续航</td><td>医者、匠师（军医官）</td></tr>
+    <tr><td>再动 / 增益</td><td>舞者、乐师、谋士（谋主）</td></tr>
+    <tr><td>控场 / 削弱</td><td>说客、谋士（妖术）、驯兽师</td></tr>
+    <tr><td>特殊地形</td><td>水军、蛮兵（山地）、砲手（攻城）</td></tr>
+  </tbody>
+</table>
+
+<footer>烈火三国 · 职业体系候选库 v1.0 · 基于汉末三国真实兵种与官职设计 · 供筛选用，未定稿</footer>
+</div>
+
+<script>
+(function(){
+  var chips = document.querySelectorAll('.chip');
+  var lines = document.querySelectorAll('.line');
+  var sysCards = document.querySelectorAll('.sys');
+
+  function apply(filter){
+    chips.forEach(function(c){ c.classList.toggle('on', c.dataset.f === filter); });
+    lines.forEach(function(l){
+      var show = true;
+      if (filter === 'all' || filter === 'clear') show = true;
+      else if (filter === 'existing') show = l.dataset.ex === '1';
+      else show = l.dataset.sys === filter;
+      l.classList.toggle('hidden', !show);
+    });
+  }
+
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){ apply(c.dataset.f); });
+  });
+
+  sysCards.forEach(function(card){
+    card.addEventListener('click', function(){
+      apply(card.dataset.sys);
+      document.getElementById('filters').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+})();
+</script>
+</body>
+</html>

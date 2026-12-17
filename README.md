@@ -67,6 +67,7 @@ assets/cover.png        项目封面
 design/plan.md          设计范围、运行时架构与验收契约
 design/zhaoyun-art-brief.md 赵云美术资源需求（Nano Banana 3 用）
 design/zhaoyun-reference.png 赵云程序化造型设定参考板
+design/source/          原始游戏设计文档、职业/兵种设计与玩法分析（详见 design/source/README.md）
 ```
 
 ## 开发约定
