@@ -65,6 +65,8 @@ style.css               水墨 / 竹简风格响应式界面
 game.json               OpenGame Studio 项目元数据
 assets/cover.png        项目封面
 design/plan.md          设计范围、运行时架构与验收契约
+design/art-style.md     已确认美术风格规范（风格 A：GBA 像素水墨）
+design/art/             已确认风格的效果图与角色概念参考
 design/zhaoyun-art-brief.md 赵云美术资源需求（Nano Banana 3 用）
 design/zhaoyun-reference.png 赵云程序化造型设定参考板
 design/source/          原始游戏设计文档、职业/兵种设计与玩法分析（详见 design/source/README.md）
