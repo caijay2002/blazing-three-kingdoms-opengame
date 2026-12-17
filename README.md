@@ -37,7 +37,7 @@ python -m http.server 8080
 <OpenGame data dir>/games/9ffcbd34-7129-4f3c-b8d0-8be055f5043f/
 ```
 
-项目 ID 必须保持为 `9ffcbd34-7129-4f3c-b8d0-8be055f5043f`，与 `game.json` 中的 `id` 一致。本仓库不包含 OpenGame Studio 引擎本身；第二台电脑需要各自准备 Studio 环境。
+项目 ID 必须保持为 `9ffcbd34-7129-4f3c-b8d0-8be055f5043f`，与 `game.json` 中的 `id` 一致。本仓库不包含 OpenGame Studio 引擎本身；第二台电脑需要各自准备 Studio 环境。完整的新电脑安装、数据目录、MCP 与账号配置步骤见 [SETUP.md](SETUP.md)。
 
 ## 操作
 
@@ -62,6 +62,7 @@ logic.js                确定性规则模块（标准导出 + referenceRoute / 
 src/art.js              Canvas 程序化美术：地形、角色、头像、标题与战斗演出
 src/audio.js            WebAudio 程序化音乐与音效
 style.css               水墨 / 竹简风格响应式界面
+SETUP.md                新电脑安装、数据目录、MCP 与账号配置指南
 game.json               OpenGame Studio 项目元数据
 assets/cover.png        项目封面
 design/plan.md          设计范围、运行时架构与验收契约
