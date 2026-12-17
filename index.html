@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100c08">
+  <title>烈火三国 · 方格战棋</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./client.js"></script>
+</head>
+<body>
+  <main id="game" data-mode="title" aria-label="烈火三国 方格战棋">
+    <div id="stage">
+      <canvas id="board" width="640" height="360" aria-label="战场棋盘"></canvas>
+    </div>
+    <header id="topbar">
+      <div class="chapter-head">
+        <span id="chapter-number" class="eyebrow"></span>
+        <strong id="chapter-name"></strong>
+        <span id="chapter-subtitle" class="sub"></span>
+      </div>
+      <div class="run-state">
+        <span id="turn-label" class="pill"></span>
+        <span id="phase-label" class="pill accent"></span>
+        <span class="morale" title="士气越高，我方伤害越高">
+          <span class="morale-label">士气</span>
+          <span class="meter"><i id="morale-fill"></i></span>
+          <span id="morale-value" class="num"></span>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="btn-help" class="chip" type="button">规则</button>
+        <button id="btn-sound" class="chip" type="button" aria-pressed="true" title="音效开关">音</button>
+        <button id="btn-menu" class="chip" type="button">菜单</button>
+      </div>
+    </header>
+    <aside id="panel">
+      <section class="panel-block objective">
+        <div class="panel-label">战役目标</div>
+        <div id="objective-text" class="objective-text"></div>
+        <div id="objective-detail" class="muted"></div>
+      </section>
+      <section class="panel-block unit-block">
+        <div class="panel-label">武将</div>
+        <div id="unit-empty" class="muted unit-empty">点击棋盘上的武将，或把光标移到单位上查看详情。</div>
+        <div id="unit-card" hidden>
+          <div class="unit-head">
+            <canvas id="unit-portrait" width="160" height="160" aria-hidden="true"></canvas>
+            <div class="unit-head-text">
+              <div class="unit-title-line"><strong id="unit-name"></strong><span id="unit-title" class="sub"></span></div>
+              <div class="unit-meta"><span id="unit-class"></span><span class="dot">·</span><span id="unit-weapon"></span><span class="dot">·</span><span id="unit-level"></span></div>
+            </div>
+          </div>
+          <div class="bar-row"><span>HP</span><div class="meter hp"><i id="unit-hp-fill"></i></div><span id="unit-hp" class="num"></span></div>
+          <div class="bar-row" id="unit-xp-row"><span>经验</span><div class="meter xp"><i id="unit-xp-fill"></i></div><span id="unit-xp" class="num"></span></div>
+          <div id="unit-stats" class="stats"></div>
+          <div id="unit-support" class="support"></div>
+          <div id="unit-forecast" class="forecast" hidden></div>
+        </div>
+      </section>
+      <section class="panel-block terrain-block">
+        <div class="panel-label">地形</div>
+        <div id="terrain-info" class="terrain-info"></div>
+      </section>
+      <section class="panel-block log-block">
+        <div class="panel-label">战况</div>
+        <ol id="log-list" class="log-list"></ol>
+      </section>
+    </aside>
+    <div id="actionbar">
+      <button id="btn-duel" class="btn duel" type="button" hidden>单挑</button>
+      <button id="btn-confirm" class="btn primary" type="button" hidden>出击</button>
+      <button id="btn-wait" class="btn" type="button">待机</button>
+      <button id="btn-cancel" class="btn" type="button">取消</button>
+      <button id="btn-end" class="btn end" type="button">结束回合</button>
+    </div>
+    <div id="hintbar"></div>
+    <div id="banner" class="banner" hidden aria-live="polite"></div>
+    <div id="toast" class="toast" hidden aria-live="polite"></div>
+    <div id="duel-layer" class="duel-layer" hidden aria-live="assertive"></div>
+    <section id="screen" class="screen" hidden aria-live="polite"></section>
+  </main>
+</body>
+</html>

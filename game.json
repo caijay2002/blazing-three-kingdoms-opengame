@@ -1,0 +1,40 @@
+{
+  "rawPrompt": "根据《烈火三国》设计文档制作一个三国题材的 2D 方格战棋 SRPG 垂直切片：GBA 像素风、汉末水墨色调（赭红/墨黑/竹青）；武器三角（枪克剑、剑克戟、戟克枪，弓对骑兵特效）、谋略三角（火计克王道、王道克妖术、妖术克火计）、地形（平原/林地/丘陵/山地/河流/桥/城邑/关隘/城墙，影响移动消耗与防御，高地加伤）、永久死亡与可选休养模式、士气、相邻支援羁绊（桃园三兄弟义结可达 S 级加成）、治疗、等级经验。四章战役：序章·黄巾讨伐（歼灭）、第一章·汜水关（击败华雄）、第二章·虎牢关（坚守 8 回合对抗吕布）、终章·洛阳龙醒（摧毁三处命柱破龙气护盾后击败黄龙）。角色：刘备/关羽/张飞/黄忠/赵云/诸葛亮/华佗逐步加入。支持键盘方向键/Enter/Esc、鼠标点击与触屏点击，UI 含回合/士气/目标/单位详情/战况日志；全部美术程序化绘制（Canvas 像素角色与地形、CSS 水墨竹简界面），全部音乐音效由 WebAudio 合成（无任何外部素材或付费生成）。使用 logic.js 确定性规则模块与 window.__omGame 接口，支持存档继续与章节选择。",
+  "orientation": "landscape",
+  "id": "9ffcbd34-7129-4f3c-b8d0-8be055f5043f",
+  "title": "烈火三国",
+  "description": "汉末三国题材的 2D 方格战棋 SRPG 垂直切片：四章战役、七位名将各自独立的造型与程序化头像，枪剑戟与火计/王道/妖术的双重三角克制、地形高地、反击追击、士气与义结羁绊、单挑决胜、永久死亡与休养模式、经验升级；全部像素美术、古风配乐与战斗演出均为程序化生成（Canvas + WebAudio）。",
+  "genre": "strategy",
+  "style": "pixel",
+  "setting": "medieval",
+  "multiplayer": false,
+  "maxPlayers": 1,
+  "status": "ready",
+  "cover": "assets/cover.png",
+  "playUrl": "/api/games/9ffcbd34-7129-4f3c-b8d0-8be055f5043f/play/index.html",
+  "plays": 0,
+  "likes": 0,
+  "dislikes": 0,
+  "source": "mine",
+  "remixOf": null,
+  "controls": "鼠标/触屏点击棋盘与按钮；键盘方向键/WASD 移动光标，Enter/空格确认，Tab 选择下一名可行动武将，E 结束回合，R 单挑，Esc 取消，M 静音，H 规则。点击武将后点蓝色格移动，点红色敌方目标预演并确认攻击；我方非主公武将体力不低于一半且与体力不高于一半的敌军主将相邻时可「单挑」。",
+  "createdAt": "2026-12-16T07:55:35.385Z",
+  "updatedAt": "2026-12-16T09:35:01.129Z",
+  "metadataEdited": true,
+  "kit": "starter",
+  "mcpOrigin": {
+    "hostAgent": "deepseek",
+    "clientName": "dsh-mcp-client",
+    "clientVersion": "0.0.1",
+    "channel": "mcp_stdio",
+    "lastAction": "presented",
+    "lastUpdatedAt": "2026-12-16T09:35:01.215Z"
+  },
+  "originSurface": "external_mcp",
+  "visualRevision": "8ab40453-c7dd-4572-98cd-0c8b674ca27a",
+  "visualVerification": {
+    "status": "verified",
+    "revision": "8ab40453-c7dd-4572-98cd-0c8b674ca27a",
+    "checkedAt": "2026-12-16T09:34:44.874Z"
+  }
+}
