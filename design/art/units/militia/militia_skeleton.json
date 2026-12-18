@@ -1,0 +1,90 @@
+{
+  "name": "militia_skeleton",
+  "version": "v1",
+  "frame": {
+    "width": 64,
+    "height": 64
+  },
+  "grid": {
+    "cols": 8,
+    "rows": 28,
+    "width": 512,
+    "height": 1792
+  },
+  "padding": {
+    "bodyBox": [
+      30,
+      47
+    ],
+    "top": 16,
+    "footBaseline": 61,
+    "leftRight": 17,
+    "note": "帧内留白制：64×64 帧内角色实占约 30×47，左右各留 ≥17px 供武器挥击与披风摆动，顶部留白避免与 UI 血条冲突"
+  },
+  "directions": [
+    "down",
+    "left",
+    "right",
+    "up"
+  ],
+  "directionRowSpan": 7,
+  "frameIndexRule": "row = directionIndex * 7 + animationIndex；col = 帧序号（不足 8 帧的行右侧留空）",
+  "animations": [
+    {
+      "key": "idle",
+      "name": "待机",
+      "frames": 4,
+      "fps": 4,
+      "loop": true,
+      "rowIndexInBlock": 0
+    },
+    {
+      "key": "walk",
+      "name": "行走",
+      "frames": 8,
+      "fps": 8,
+      "loop": true,
+      "rowIndexInBlock": 1
+    },
+    {
+      "key": "slash",
+      "name": "挥击",
+      "frames": 6,
+      "fps": 10,
+      "loop": false,
+      "rowIndexInBlock": 2
+    },
+    {
+      "key": "thrust",
+      "name": "突刺",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "rowIndexInBlock": 3
+    },
+    {
+      "key": "bow",
+      "name": "射击",
+      "frames": 8,
+      "fps": 10,
+      "loop": false,
+      "rowIndexInBlock": 4
+    },
+    {
+      "key": "hurt",
+      "name": "受击",
+      "frames": 4,
+      "fps": 8,
+      "loop": false,
+      "rowIndexInBlock": 5
+    },
+    {
+      "key": "spellcast",
+      "name": "施术",
+      "frames": 6,
+      "fps": 8,
+      "loop": false,
+      "rowIndexInBlock": 6
+    }
+  ]
+}
